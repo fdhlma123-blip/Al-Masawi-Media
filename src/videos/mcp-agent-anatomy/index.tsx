@@ -1,7 +1,7 @@
 import React from "react";
 import {
-  Arrow, Badge, BgGradient, BgGrid, BgParticles, Card, Icon, Loop,
-  Reveal, Row, Rule, Safe, Shape, Stack, Text, WordReveal, useCue,
+  Badge, BgGradient, BgGrid, BgParticles, Card, Icon, Loop,
+  Reveal, Row, Rule, Safe, Stack, Text, useCue,
 } from "../../kit";
 import type {Timing, VideoDef} from "../../engine/types";
 import timing from "./timing.json";
@@ -26,7 +26,7 @@ const Intro: React.FC = () => {
       </Reveal>
       <Card variant="glass" padding={34} radius={28}>
         <Row align="center" gap={22}>
-          <Icon name="terminal" size={64} color="accent2"/>
+          <Icon name="code" size={64} color="accent2"/>
           <Stack gap={8} style={{flex:1}}>
             <Text size={32} color="muted">tool call → permission → execution</Text>
             <Text size={42} weight={800} color="bad">ACCESS BLOCKED</Text>
