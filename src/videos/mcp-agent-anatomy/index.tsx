@@ -156,7 +156,7 @@ const Checklist: React.FC = () => {
       <Loop kind="float" amount={10}><Icon name="shield" size={170} color="good" draw/></Loop>
       <Text size={66} weight={900} align="center" heading>الذكاء يقترح</Text>
       <Text size={76} color="good" weight={900} align="center}>والدليل يثبت</Text>
-      <Rule width={700} color="accent2" height={8}/>
+      <div style={{width:700,height:8,backgroundColor:C.accent2,borderRadius:8}}/>
       <Text size={36} align="center">اتصال ← صلاحية ← استدعاء ← نتيجة ← تحقق مستقل</Text>
       <Reveal delay={cue} anim="pop" spring="bouncy">
         <Badge color="good" size={36}>تحقق من الأثر… لا من الوعد</Badge>
