@@ -43,7 +43,7 @@ const Intro: React.FC = () => {
 
 const Bridge: React.FC = () => {
   const c1=useCue("عميل إم سي بي",1.8), c2=useCue("الخادم",3.4), c3=useCue("النتيجة",5.5);
-  const nodes=[{n:"النموذج",sub:"يختار الأداة",icon:"cpu",t:0.4},{n:"MCP CLIENT",sub:"يربط ويطلب",icon:"code",t:c1},{n:"MCP SERVER",sub:"يعرض وينفذ",icon:"server",t:c2},{n:"الأداة",sub:"ملف · متصفح · API",icon:"terminal",t:4.5}];
+  const nodes=[{n:"النموذج",sub:"يختار الأداة",icon:"cpu",t:0.4},{n:"MCP CLIENT",sub:"يربط ويطلب",icon:"code",t:c1},{n:"MCP SERVER",sub:"يعرض وينفذ",icon:"globe",t:c2},{n:"الأداة",sub:"ملف · متصفح · API",icon:"code",t:4.5}];
   return <Safe x={80} top={120} bottom={300}>
     <Stack gap={30} justify="center" style={{height:"100%"}}>
       <Badge>مسار التنفيذ</Badge>
