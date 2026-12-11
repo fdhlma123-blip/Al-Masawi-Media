@@ -150,18 +150,15 @@ const Experiment: React.FC = () => {
 };
 
 const Checklist: React.FC = () => {
-  const cue=useCue("الدليل",3.8);
-  return <Safe x={82} top={150} bottom={300}>
-    <Stack gap={42} justify="center" align="center" style={{height:"100%"}}>
-      <Loop kind="float" amount={10}><Icon name="shield" size={170} color="good" draw/></Loop>
-      <Text size={66} weight={900} align="center" heading>الذكاء يقترح</Text>
-      <Text size={76} color="good" weight={900} align="center}>والدليل يثبت</Text>
-      <div style={{width:700,height:8,backgroundColor:C.accent2,borderRadius:8}}/>
-      <Reveal delay={cue} anim="pop" spring="bouncy">
-        <Badge color="good" size={36}>تحقق من الأثر… لا من الوعد</Badge>
-      </Reveal>
-    </Stack>
-  </Safe>;
+  return (
+    <Safe x={82} top={150} bottom={300}>
+      <Stack gap={42} justify="center" align="center" style={{height:"100%"}}>
+        <Text size={66} weight={900} align="center">الذكاء يقترح</Text>
+        <Text size={76} color="good" weight={900} align="center">والدليل يثبت</Text>
+        <Badge color="good" size={36}>تحقق من الأثر لا من الوعد</Badge>
+      </Stack>
+    </Safe>
+  );
 };
 
 export const mcpAgentAnatomy: VideoDef = {
