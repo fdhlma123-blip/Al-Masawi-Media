@@ -1,0 +1,41 @@
+name: Render MCP Agent Anatomy
+
+on:
+  push:
+    branches:
+      - video/mcp-agent-protocol-anatomy
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: |
+          npm install
+          python -m pip install --upgrade pip
+          pip install edge-tts
+      - name: Type check
+        run: npm run check
+      - name: Generate Arabic voice and word timings
+        run: python scripts/make_voice.py mcp-agent-anatomy
+      - name: Render MP4
+        run: npx remotion render src/index.ts mcp-agent-anatomy out/mcp-agent-anatomy.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-agent-anatomy
+          path: out/mcp-agent-anatomy.mp4
+          retention-days: 7
