@@ -1,0 +1,49 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "اسم الفيديو (id = اسم المجلد داخل src/videos)"
+        required: true
+        default: "demo"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      VIDEO: ${{ inputs.video }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: |
+          pip install edge-tts
+          npm install
+
+      - name: Type check (لا يوقف الرندر؛ راجع السجل إن ظهرت أخطاء)
+        continue-on-error: true
+        run: npx tsc --noEmit
+
+      - name: Generate voice and timing
+        run: python scripts/make_voice.py "$VIDEO"
+
+      - name: Render
+        run: npx remotion render src/index.ts "$VIDEO" "out/$VIDEO.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}
+          path: out/${{ inputs.video }}.mp4
+          retention-days: 7
