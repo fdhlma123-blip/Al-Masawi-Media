@@ -277,7 +277,7 @@ export const Icon: React.FC<{
     : 1;
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} style={style} fill="none">
-      {ICONS[name].map((d, i) => (
+      {(ICONS[name] ?? ICONS.sparkle).map((d, i) => (
         <path
           key={i}
           d={d}
